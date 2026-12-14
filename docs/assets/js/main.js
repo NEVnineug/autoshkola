@@ -91,8 +91,12 @@
 
   /* ---------- phone mask: +38 (0XX) XXX-XX-XX ---------- */
   function digits(v) {
-    var x = (v || '').replace(/\D/g, '');
-    if (x.indexOf('380') === 0) x = x.slice(2); else if (x.indexOf('38') === 0 && x.length > 10) x = x.slice(2);
+    v = (v || '').trim();
+    var pre = v.indexOf('+38') !== -1;
+    var x = v.replace('+38', '').replace(/\D/g, '');
+    if (!pre && x.indexOf('380') === 0) x = x.slice(2);
+    else if (x.indexOf('80') === 0 && x.length === 11) x = x.slice(1);
+    if (x.indexOf('00') === 0) x = x.slice(1); // a 0 typed after the pre-filled "+38 (0"
     if (x && x[0] !== '0') x = '0' + x;
     return x.slice(0, 10);
   }
@@ -111,7 +115,11 @@
       if (atEnd) inp.setSelectionRange(inp.value.length, inp.value.length);
       inp.closest('.field').classList.remove('is-invalid');
     });
-    inp.addEventListener('focus', function () { if (!inp.value) inp.value = '+38 (0'; });
+    inp.addEventListener('focus', function () {
+      if (inp.value) return;
+      inp.value = '+38 (0';
+      setTimeout(function () { var n = inp.value.length; inp.setSelectionRange(n, n); }, 0);
+    });
     inp.addEventListener('blur', function () { if (digits(inp.value).length <= 1) inp.value = ''; });
   });
   $$('input[name=name]').forEach(function (inp) {

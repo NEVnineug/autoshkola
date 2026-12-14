@@ -40,7 +40,7 @@ const groupsU = groups.filter((g) => { const k = g.number + g.start + g.branch; 
 
 const instructors = K.instructors.map((i) => ({ ...i, nameUa: INSTRUCTOR_UA[i.name] || i.name }));
 
-const blogImg = (p) => (p.image ? (/blog(\d)/.exec(p.image) || [])[0] : null);
+const blogImg = (p) => (p.image ? (/\/(blog\d)-\d/.exec(p.image) || [])[1] || null : null);
 const posts = (BLOG.order || BLOG.posts.map((p) => p.slug)).map((s) => BLOG.posts.find((p) => p.slug === s)).filter(Boolean)
   .map((p) => ({ ...p, img: blogImg(p), url: `blog/${p.slug}/` }))
   .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -69,7 +69,7 @@ for (const p of pages) {
   const depth = p.file ? p.file.split('/').length - 1 : p.path.split('/').filter(Boolean).length;
   // 404.html is served at arbitrary depths, so it needs root-absolute links.
   state.root = p.absolute ? (process.env.BASE_PATH || SITE.basePath) : ('../'.repeat(depth) || './');
-  const html = page({ ...p, body: typeof p.body === 'function' ? p.body() : p.body }).split(ROOT_MARK).join(state.root);
+  const html = page({ ...p, body: typeof p.body === 'function' ? p.body() : p.body }).split(ROOT_MARK).join(state.root).split('\\u0001R\\u0001').join(state.root);
   const file = join(OUT, p.file || join(p.path, 'index.html'));
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);

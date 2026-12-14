@@ -5,7 +5,7 @@ import { pageHero, crumbsLd, sectionHead, branchCard } from '../lib/ui.mjs';
 
 export default function contacts(D) {
   const cr = [['Контакти', 'kontakty/']];
-  const card = (href, ic, label, value, ext = false) => `<a class="contact-card" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="contact-card__ico">${icon(ic)}</span><span>${esc(label)}</span><b>${esc(value)}</b></a>`;
+  const card = (href, ic, label, value, ext = false, cls = '') => `<a class="contact-card${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="contact-card__ico">${icon(ic)}</span><span>${esc(label)}</span><b>${esc(value)}</b></a>`;
   const premium = D.branches.filter((b) => b.format === 'Преміум');
   const body = `${pageHero({
     crumbs: cr,
@@ -19,10 +19,11 @@ export default function contacts(D) {
       <div class="contact-cards contact-cards--2">
         ${card(`tel:${SITE.phone.tel}`, 'phone', 'Запис і консультації', SITE.phone.label)}
         ${card(SITE.telegram, 'telegram', 'Telegram', '@AvtoshkolaKarat', true)}
-        ${card(`mailto:${SITE.email}`, 'mail', 'Електронна пошта', SITE.email)}
         ${card(`tel:${SITE.director.tel}`, 'briefcase', 'Директор', SITE.director.label)}
         ${card(SITE.instagram, 'instagram', 'Instagram', '@avtoshkolakarat', true)}
         ${card(SITE.facebook, 'facebook', 'Facebook', 'avtoshkolakiev', true)}
+        ${card(SITE.youtube, 'youtube', 'YouTube', 'avtoshkolakarat', true)}
+        ${card(`mailto:${SITE.email}`, 'mail', 'Електронна пошта', SITE.email, false, ' contact-card--wide')}
       </div>
       <div class="card card--paper mt-3">
         <h2 class="h3" style="font-size:1.125rem">Графік роботи</h2>
@@ -41,7 +42,7 @@ export default function contacts(D) {
 </section>
 <section class="section section--tight section--paper">
   <div class="container">
-    ${sectionHead({ eyebrow: 'Адреси', title: 'Філії «Преміум»', lead: 'Працюють щодня. Ще ${D.branches.length - premium.length} філій форматів «Стандарт» і «Онлайн» — у повному списку.', side: `<a class="btn btn--dark" href="${u('filii/')}">Усі ${D.branches.length} філій ${icon('arrow', 'btn__arrow')}</a>` })}
+    ${sectionHead({ eyebrow: 'Адреси', title: 'Філії «Преміум»', lead: `Працюють щодня. Ще ${D.branches.length - premium.length} філій форматів «Стандарт» і «Онлайн» — у повному списку.`, side: `<a class="btn btn--dark" href="${u('filii/')}">Усі ${D.branches.length} філій ${icon('arrow', 'btn__arrow')}</a>` })}
     <div class="branches">${premium.map(branchCard).join('')}</div>
   </div>
 </section>`;

@@ -1,9 +1,9 @@
 import { state, u, asset, esc, icon, SPRITE } from './core.mjs';
 import { SITE, GROUPS, courseUrl } from './site.mjs';
-import { readFileSync } from 'node:fs';
 
-const LOGO = readFileSync(new URL('../assets/img/logo.svg', import.meta.url), 'utf8');
-const LOGO_W = readFileSync(new URL('../assets/img/logo-white.svg', import.meta.url), 'utf8');
+// Logos are referenced as cacheable files rather than inlined on every page.
+const LOGO = () => `<img src="${asset('img/logo.svg')}" alt="Автошкола «Карат» — мережа автошкіл" width="200" height="52">`;
+const LOGO_W = () => `<img src="${asset('img/logo-white.svg')}" alt="Автошкола «Карат» — мережа автошкіл" width="200" height="52" loading="lazy">`;
 
 let COURSES = [];
 export const setCourses = (c) => { COURSES = c; };
@@ -54,7 +54,7 @@ function header() {
   }).join('');
   return `<header class="header" id="header">
   <div class="container header__in">
-    <a class="logo" href="${u('')}" aria-label="Автошкола «Карат» — на головну">${LOGO}</a>
+    <a class="logo" href="${u('')}" aria-label="Автошкола «Карат» — на головну">${LOGO()}</a>
     <nav class="nav" aria-label="Головне меню"><ul class="nav__list">${items}</ul></nav>
     <div class="header__actions">
       <div class="header__phone"><a href="tel:${SITE.phone.tel}" data-track="call">${SITE.phone.label}</a><span>${SITE.hoursShort}</span></div>
@@ -76,7 +76,7 @@ function drawer() {
   return `<div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__overlay" data-drawer-close></div>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
-    <div class="drawer__top"><a class="logo" href="${u('')}" aria-label="На головну">${LOGO}</a><button class="burger" style="display:grid" type="button" aria-label="Закрити меню" data-drawer-close>${icon('close')}</button></div>
+    <div class="drawer__top"><a class="logo" href="${u('')}" aria-label="На головну">${LOGO()}</a><button class="burger" style="display:grid" type="button" aria-label="Закрити меню" data-drawer-close>${icon('close')}</button></div>
     <div class="drawer__body"><ul class="drawer__nav">${nav}</ul></div>
     <div class="drawer__foot">
       <button class="btn btn--primary" type="button" data-lead="Запис з мобільного меню">Записатися на навчання</button>
@@ -94,7 +94,7 @@ function footer() {
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="footer__logo logo" href="${u('')}" aria-label="На головну">${LOGO_W}</a>
+        <a class="footer__logo logo" href="${u('')}" aria-label="На головну">${LOGO_W()}</a>
         <p class="footer__about">Мережа автошкіл у Києві з ${SITE.since} року. Навчаємо водінню на категорії B, A та A1 — до нас ідуть за знаннями, а не за правами.</p>
         <div class="footer__socials">
           <a href="${SITE.telegram}" target="_blank" rel="noopener" aria-label="Telegram">${icon('telegram')}</a>
@@ -177,7 +177,7 @@ function mbar() {
 function promoBar() {
   return `<div class="promo-bar" id="promo-bar" hidden>
     <div class="container promo-bar__in">
-      <div class="promo-bar__text"><span class="promo-bar__badge" aria-hidden="true"></span><span>${esc(SITE.promo.text)} <a href="${u('aktsii/')}">Умови акції</a></span></div>
+      <div class="promo-bar__text"><span class="promo-bar__badge" aria-hidden="true"></span><span><span class="promo-bar__long">${esc(SITE.promo.text)}</span><span class="promo-bar__short">${esc(SITE.promo.short)} — до ${esc(SITE.promo.until)}.</span> <a href="${u('aktsii/')}">Умови акції</a></span></div>
       <button class="promo-bar__close" type="button" aria-label="Закрити оголошення" data-promo-close>${icon('close')}</button>
     </div>
   </div>`;

@@ -83,7 +83,10 @@ const mapBox = (b) => `<div class="map-embed">
 function branchPage(b, D) {
   const siblings = D.branches.filter((x) => x.num !== b.num && (b.sharedPageWith || []).includes(x.num));
   const nums = [b.num, ...siblings.map((x) => x.num)];
-  const groups = D.groups.filter((g) => nums.some((n) => g.branchShort === `Філія №${n}`)).slice(0, 6);
+  // Group rows name the branch by number and address; the old site's tables
+  // sometimes pair a number with another address, so require both to match.
+  const streetKey = (x) => (x.address.replace(/^(вул\.|пр\.|просп\.|бульв\.)\s*/i, '').split(/[\s,]/)[0] || '').toLowerCase();
+  const groups = D.groups.filter((g) => [b, ...siblings].some((x) => g.branchShort === `Філія №${x.num}` && g.branch.toLowerCase().includes(streetKey(x)))).slice(0, 6);
   const near = D.branches.filter((x) => x.area === b.area && !nums.includes(x.num)).slice(0, 3);
   const nearFill = near.length ? near : D.branches.filter((x) => x.format === 'Преміум' && !nums.includes(x.num)).slice(0, 3);
   const steps = D.K.homeFacts.steps.map((s) => ({ ...s, title: s.title.replace('Найцікаіше', 'Найцікавіше') }));

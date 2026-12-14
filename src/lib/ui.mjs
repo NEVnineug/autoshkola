@@ -171,7 +171,7 @@ export function postCard(p) {
 }
 
 export function fleetGallery(n = 6) {
-  return `<div class="fleet__gallery">${FLEET_PHOTOS.slice(0, n).map((f, i) => `<figure><img src="${asset(`img/fleet/${f.f}.webp`)}" alt="Навчальний автомобіль ${esc(f.name)} автошколи «Карат»" loading="lazy" width="480" height="383"><figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>`;
+  return `<div class="fleet__gallery${n === 9 ? ' fleet__gallery--9' : ''}">${FLEET_PHOTOS.slice(0, n).map((f, i) => `<figure><img src="${asset(`img/fleet/${f.f}.webp`)}" alt="Навчальний автомобіль ${esc(f.name)} автошколи «Карат»" loading="lazy" width="480" height="383"><figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>`;
 }
 
 /** Learner-driver sign «У» — the shape the logo's triangle «А» is built on. */
