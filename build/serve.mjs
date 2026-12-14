@@ -1,8 +1,8 @@
 // Minimal static server for local preview: node build/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { join, extname, normalize } from 'node:path';
-const ROOT = join(process.cwd(), process.env.OUT || 'docs');
+import { join, resolve, extname, normalize } from 'node:path';
+const ROOT = resolve(process.cwd(), process.env.OUT || 'docs');
 const PORT = +(process.argv[2] || process.env.PORT || 8080);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json' };
 createServer(async (req, res) => {

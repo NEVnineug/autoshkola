@@ -1,13 +1,13 @@
 // Static site generator: src/ (data + templates) → docs/ (deployable site).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { state } from '../src/lib/core.mjs';
 import { SITE, COURSE_META, INSTRUCTOR_UA } from '../src/lib/site.mjs';
 import { setCourses, page } from '../src/lib/layout.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, process.env.OUT || 'docs');
+const OUT = resolve(ROOT, process.env.OUT || 'docs');
 const read = (f) => JSON.parse(readFileSync(join(ROOT, 'src/data', f), 'utf8'));
 
 // ---------------------------------------------------------------- data
