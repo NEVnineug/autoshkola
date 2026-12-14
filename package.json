@@ -1,0 +1,16 @@
+{
+  "name": "autoshkola-karat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Редизайн сайту Автошколи «Карат» (Київ) — статичний сайт",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "serve": "node build/serve.mjs",
+    "dev": "node build/build.mjs && node build/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/manrope": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0"
+  }
+}
